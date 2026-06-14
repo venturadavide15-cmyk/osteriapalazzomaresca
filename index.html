@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osteria Palazzo Maresca | Piano di Sorrento</title>
+    <!-- Google Fonts per un font minimale ed elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset e Stili Generali (Tavolozza Minimal: Bianco, Nero, Grigio) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #ffffff; color: #1a1a1a; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Layout Struttura */
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 60px 0; }
+        .text-center { text-align: center; }
+        
+        /* Navbar */
+        header { background-color: #000000; color: #ffffff; padding: 20px 0; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #333; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; width: 90%; max-width: 1100px; margin: 0 auto; }
+        .logo { font-size: 1.2rem; font-weight: 700; letter-spacing: 2px; }
+        nav a { margin-left: 20px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #cccccc; transition: color 0.3s; }
+        nav a:hover { color: #ffffff; }
+
+        /* Hero Section (Copertina) */
+        .hero { background: #000000; color: #ffffff; padding: 100px 0; text-align: center; border-bottom: 1px solid #222; }
+        .hero img { max-width: 300px; width: 100%; height: auto; margin-bottom: 30px; filter: grayscale(100%); }
+        .hero h1 { font-size: 2.5rem; font-weight: 300; letter-spacing: 4px; margin-bottom: 10px; text-transform: uppercase; }
+        .hero p { font-size: 1.1rem; color: #aaaaaa; margin-bottom: 30px; font-weight: 300; }
+        
+        /* Pulsanti principali */
+        .btn { display: inline-block; background-color: #ffffff; color: #000000; padding: 12px 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; border: 1px solid #ffffff; font-size: 0.9rem; }
+        .btn:hover { background-color: #000000; color: #ffffff; border-color: #ffffff; }
+        .btn-outline { background-color: transparent; color: #1a1a1a; border: 1px solid #1a1a1a; margin-top: 20px; }
+        .btn-outline:hover { background-color: #1a1a1a; color: #ffffff; }
+
+        /* Griglia Storia e Team */
+        .grid-story { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 60px; }
+        .grid-story img { width: 100%; height: auto; filter: grayscale(100%); border: 1px solid #eaeaea; }
+        .story-text h2 { font-size: 1.8rem; margin-bottom: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+        .story-text p { font-size: 1rem; color: #555555; font-weight: 300; white-space: pre-line; }
+
+        /* Sezione Menù Digitale */
+        .menu-section { background-color: #f9f9f9; border-top: 1px solid #eaeaea; border-bottom: 1px solid #eaeaea; }
+        .menu-category { margin-top: 50px; }
+        .menu-category h3 { font-size: 1.4rem; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #1a1a1a; padding-bottom: 10px; margin-bottom: 25px; font-weight: 600; }
+        .menu-item { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 15px; }
+        .menu-details { max-width: 80%; }
+        .menu-title { font-weight: 600; font-size: 1rem; text-transform: uppercase; }
+        .menu-desc { font-size: 0.85rem; color: #666666; font-weight: 300; margin-top: 2px; }
+        .menu-price { font-weight: 600; font-size: 1rem; white-space: nowrap; }
+
+        /* Piatto in evidenza */
+        .featured-dish { display: flex; background: #ffffff; border: 1px solid #eaeaea; margin: 40px 0; filter: grayscale(100%); }
+        .featured-dish img { width: 40%; object-fit: cover; }
+        .featured-content { padding: 30px; width: 60%; }
+
+        /* Orari e Posizione */
+        .info-box { background-color: #000000; color: #ffffff; padding: 40px; margin-top: 40px; text-align: center; }
+        .info-box h3 { text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; font-weight: 400; }
+        .info-box p { font-size: 1.1rem; color: #cccccc; margin-bottom: 5px; font-weight: 300; }
+        .highlight-red { color: #ff5252; font-weight: 600; }
+
+        /* Tasto WhatsApp Fisso in basso */
+        .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background-color: #25d366; color: white; padding: 15px 25px; border-radius: 50px; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; display: flex; align-items: center; gap: 10px; font-size: 0.95rem; letter-spacing: 0.5px; transition: transform 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.05); color: white; }
+
+        /* Footer */
+        footer { background-color: #111111; color: #777777; text-align: center; padding: 30px 0; font-size: 0.85rem; border-top: 1px solid #222; }
+
+        /* Responsive per cellulari */
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; font-size: 0.8rem; }
+            .grid-story { grid-template-columns: 1fr; gap: 20px; }
+            .grid-story .story-image-wrapper { order: 2; }
+            .grid-story .story-text { order: 1; }
+            .featured-dish { flex-direction: column; }
+            .featured-dish img { width: 100%; height: 200px; }
+            .featured-content { width: 100%; }
+            .hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra di Navigazione -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">OSTERIA PALAZZO MARESCA</div>
+            <nav>
+                <a href="#storia">La Famiglia</a>
+                <a href="#menu">Il Menù</a>
+                <a href="#contatti">Dove Siamo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sezione Copertina (Hero) -->
+    <section class="hero">
+        <div class="container">
+            <!-- Il vostro fantastico logo del polpo -->
+            <img src="logo-polpo.jpg" alt="Osteria Palazzo Maresca Logo">
+            <h1>Osteria Palazzo Maresca</h1>
+            <p>Cucina autentica, di mare e di terra, nel cuore di Piano di Sorrento</p>
+            <!-- Sostituisci il numero 393331234567 con il tuo vero numero di telefono -->
+            <a href="https://wa.me/393331234567?text=Ciao!%20Vorrei%20prenotare%20un%20tavolo%20per%20stasera" class="btn" target="_blank">Prenota un Tavolo su WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Sezione Storie / Famiglia -->
+    <section id="storia" class="container">
+        
+        <!-- GIOSUÈ -->
+        <div class="grid-story">
+            <div class="story-image-wrapper">
+                <img src="chef-giosue.jpg" alt="Chef Giosuè">
+            </div>
+            <div class="story-text">
+                <h2>Giosuè</h2>
+                <p>Giosuè era un ragazzo con gli occhi pieni di meraviglia quando, a soli 15 anni, ha iniziato a lavorare nelle cucine. Tanti anni di sacrifici, esperienze e passione lo hanno portato a crescere tra i ristoranti, imparando il valore della cucina autentica.
+
+                Fin quando un giorno ha deciso di dare vita a qualcosa che portasse davvero la sua firma: un luogo costruito con amore, grinta e dedizione. È così che nasce l'Osteria Palazzo Maresca.</p>
+            </div>
+        </div>
+
+        <!-- ANTONINO -->
+        <div class="grid-story">
+            <div class="story-text">
+                <h2>Antonino</h2>
+                <p>Antonino, figlio dello chef e di Agnese, rappresenta la nuova generazione dell'Osteria Palazzo Maresca. Sempre presente in sala, accoglie gli ospiti con semplicità, educazione e attenzione, prendendosi cura di ogni dettaglio con naturalezza.
+
+                Cresciuto accanto alla sua famiglia, ha imparato che l'ospitalità non significa solo servire un tavolo, ma far sentire ogni persona accolta, ascoltata e a proprio agio. Il suo modo genuino di stare con le persone contribuisce a creare quell'atmosfera calda e familiare che rende l'Osteria speciale.</p>
+            </div>
+            <div class="story-image-wrapper">
+                <img src="antonino.jpg" alt="Antonino">
+            </div>
+        </div>
+
+        <!-- GIUSI -->
+        <div class="grid-story">
+            <div class="story-image-wrapper">
+                <img src="giusi.jpg" alt="Giusi">
+            </div>
+            <div class="story-text">
+                <h2>Giusi</h2>
+                <p>E poi c'è Giusi, il cuore sorridente dell'Osteria Palazzo Maresca. La sua energia travolgente, il suo entusiasmo e la sua dolcezza riempiono il ristorante di vita.
+
+                Giusi non accoglie semplicemente gli ospiti: riesce a farli sentire parte della famiglia con il suo modo spontaneo e genuino. Trasforma ogni sosta all'Osteria in un momento di serenità, leggerezza e felicità. È quell'abbraccio invisibile che rende speciale ogni serata e che fa venir voglia di tornare.</p>
+            </div>
+        </div>
+
+        <!-- AGNESE -->
+        <div class="grid-story">
+            <div class="story-text">
+                <h2>Agnese</h2>
+                <p>Infine c'è Agnese, anima discreta e presenza indispensabile del ristorante. È una delle colonne portanti della famiglia e del lavoro quotidiano, quella presenza che riesce a dare equilibrio, calore e autenticità a ogni dettaglio.
+
+                Non nasce come pasticciera, e forse è proprio questo a rendere i suoi dolci così sinceri: ogni dessert prende forma dalle sue mani, dalla passione con cui si dedica agli altri e dall'amore che condivide ogni giorno con lo chef Giosuè.</p>
+            </div>
+            <div class="story-image-wrapper">
+                <img src="agnese.jpg" alt="Agnese">
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Sezione Menù Digitale -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="text-center" style="text-transform: uppercase; letter-spacing: 3px; font-weight: 300; font-size: 2rem;">Il Menù dell'Osteria</h2>
+            
+            <!-- ANTIPASTI -->
+            <div class="menu-category">
+                <h3>Antipasti di Mare e Terra</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Variazione di Mare</div>
+                        <div class="menu-desc">Polpo scottato, calamaro scottato, baccalà fritto, gambero fritto</div>
+                    </div>
+                    <div class="menu-price">22 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Zuppa di Cozze</div>
+                        <div class="menu-desc">Zuppa di cozze tradizionale con crostoni</div>
+                    </div>
+                    <div class="menu-price">18 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Totani e Patate alla Praianese</div>
+                        <div class="menu-desc">Totani e patate fresche fritte con basilico</div>
+                    </div>
+                    <div class="menu-price">18 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Polpo alla Piastra con Salsa Mediterranea</div>
+                        <div class="menu-desc">Polpo piastrato con pomodorini e olive</div>
+                    </div>
+                    <div class="menu-price">20 €</div>
+                </div>
+            </div>
+
+            <!-- PIATTO IN EVIDENZA CON FOTO -->
+            <div class="featured-dish">
+                <img src="piatto-variazione.jpg" alt="Variazione di Mare">
+                <div class="featured-content">
+                    <h4 style="text-transform: uppercase; font-weight: 600; letter-spacing: 1px; margin-bottom: 10px;">Il Piatto Consigliato</h4>
+                    <p style="font-style: italic; color: #444; font-size: 0.95rem; font-weight: 300;">"Il mare servito con eleganza e respeito." Una selezione accurata dei nostri migliori prodotti, ognuno preparato con tecniche diverse per esaltarne ogni sfumatura.</p>
+                </div>
+            </div>
+
+            <!-- I PRIMI MARE -->
+            <div class="menu-category">
+                <h3>I Primi - Specialità di Mare</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Scialatielli ai Frutti di Mare</div>
+                        <div class="menu-desc">Macchiati con pomodorini e prezzemolo</div>
+                    </div>
+                    <div class="menu-price">18 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Spaghetti con Aglio Nero, Finocchietto e Alici di Cetara</div>
+                        <div class="menu-desc">Con crumble di tarallo Napoletano</div>
+                    </div>
+                    <div class="menu-price">18 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Maccheroncello con Seppia Lardellata e Cipolla Crispy</div>
+                        <div class="menu-desc">Pasta con seppia lardellata e cipolla crispy</div>
+                    </div>
+                    <div class="menu-price">20 €</div>
+                </div>
+            </div>
+
+            <!-- I PRIMI TRADIZIONE -->
+            <div class="menu-category">
+                <h3>I Primi - Tradizione e Classici</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Spaghetti alla Nerano</div>
+                        <div class="menu-desc">Zucchine fritte e mix di formaggi (Disponibile da maggio a settembre)</div>
+                    </div>
+                    <div class="menu-price">16 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Ravioli alla Caprese ripieni di Caciotta e Maggiorana</div>
+                        <div class="menu-desc">Ravioli alla Caprese fatti in casa</div>
+                    </div>
+                    <div class="menu-price">16 €</div>
+                </div>
+            </div>
+
+            <!-- SECONDI DI PESCE -->
+            <div class="menu-category">
+                <h3>I Secondi di Pesce</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Filetto di Tonno Scottato con Salsa Balsamica</div>
+                        <div class="menu-desc">Trancio di tonno scottato d'eccellenza</div>
+                    </div>
+                    <div class="menu-price">22 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Filetto di Pescato del Giorno al Limone con Patate</div>
+                        <div class="menu-desc">Trancio di pescato giornaliero su letto di patate</div>
+                    </div>
+                    <div class="menu-price">25 €</div>
+                </div>
+            </div>
+
+            <!-- I DOLCI DI AGNESE -->
+            <div class="menu-category">
+                <h3>I Dolci di Agnese</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Mousse ai Tre Cioccolati</div>
+                        <div class="menu-desc">Semifreddo al cioccolato fondente, al latte e bianco</div>
+                    </div>
+                    <div class="menu-price">7 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <div class="menu-title">Crème Brûlée</div>
+                        <div class="menu-desc">Con zucchero di canna caramellizzato dalle mani di Agnese</div>
+                    </div>
+                    <div class="menu-price">7 €</div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <p style="font-size: 0.8rem; color: #888; margin-top: 40px;">Coperto: €2,50 | Per informazioni su allergeni rivolgersi al personale in servizio.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sezione Dove Siamo e Orari -->
+    <section id="contatti" class="container text-center">
+        <h2 style="text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">Dove Trovarci & Orari</h2>
+        
+        <div class="info-box">
+            <h3>Orari di Apertura</h3>
+            <p>Lunedì - Domenica: <span class="highlight-red">Aperti solo a CENA</span></p>
+            <p>Chiusi a pranzo</p>
+            <br>
+            <h3>La Nostra Posizione</h3>
+            <p>Corso Italia, Piano di Sorrento (NA)</p>
+            
+            <!-- Sostituisci questo link con il link reale di Google Maps del tuo locale -->
+            <a href="https://maps.google.com" class="btn btn-outline" style="color: white; border-color: white;" target="_blank">Apri su Google Maps</a>
+        </div>
+    </section>
+
+    <!-- Bottone WhatsApp Flottante -->
+    <!-- Sostituisci il numero 393331234567 con il tuo vero numero -->
+    <a href="https://wa.me/393331234567?text=Buonasera,%20vorrei%20richiedere%20una%20prenotazione%20per..." class="whatsapp-float" target="_blank">
+        💬 Prenota su WhatsApp
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Osteria Palazzo Maresca. Tutti i diritti riservati.</p>
+        <p style="font-size: 0.75rem; margin-top: 5px; color: #444;">Sito web ospitato gratuitamente su GitHub Pages</p>
+    </footer>
+
+</body>
+</html>
